@@ -1,0 +1,4 @@
+[submodule "HostLibraryTests/googletest"]
+	path = shared/tensile/HostLibraryTests/googletest
+	url = https://github.com/google/googletest.git
+	branch = master

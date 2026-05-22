@@ -1,0 +1,29 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 2
+    },
+    "configurePresets": [
+        {
+            "name": "default:release",
+            "description": "Configure the trimmed rocBLAS build with installation to /opt/rocm",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/rocm-clang.cmake",
+            "binaryDir": "${sourceDir}/build/rocblas-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_INSTALL_PREFIX": "/opt/rocm",
+                "ROCM_LIBS_ENABLE_COMPONENTS": "rocblas"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "displayName": "rocBLAS release build",
+            "description": "Build rocBLAS from the trimmed checkout",
+            "configurePreset": "default:release"
+        }
+    ]
+}
